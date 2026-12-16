@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tesla login code</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 2rem auto; max-width: 40rem; padding: 0 1rem; }
+  code { display: block; word-break: break-all; padding: .75rem; background: #f2f2f2; border-radius: 6px; font-size: 1rem; }
+  button { margin-top: .75rem; padding: .5rem 1rem; font-size: 1rem; }
+  .muted { color: #666; }
+</style>
+</head>
+<body>
+<h1>Tesla login code</h1>
+<div id="ok" hidden>
+  <p>Copy this code and send it back in the Tesla Bot chat:</p>
+  <code id="code"></code>
+  <button id="copy" type="button">Copy code</button>
+</div>
+<div id="err" hidden>
+  <p>No login code was found in this page's address.</p>
+  <p class="muted" id="detail"></p>
+</div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var code = p.get("code");
+  if (code) {
+    document.getElementById("code").textContent = code;
+    document.getElementById("ok").hidden = false;
+    document.getElementById("copy").addEventListener("click", function () {
+      var b = document.getElementById("copy");
+      if (navigator.clipboard) { navigator.clipboard.writeText(code).then(function () { b.textContent = "Copied"; }); }
+    });
+  } else {
+    document.getElementById("err").hidden = false;
+    var e = p.get("error_description") || p.get("error");
+    if (e) document.getElementById("detail").textContent = "Tesla returned: " + e;
+  }
+</script>
+</body>
+</html>
